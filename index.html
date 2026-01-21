@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SVG ⚜️ Mission Charity</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{--gold:#d4af37;--black:#050505;}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--black);color:white;font-family:'Montserrat',sans-serif;}
+#canvas-container{position:fixed;inset:0;z-index:1;}
+section{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px;}
+.main{display:none;}
+h1,h2,h3{
+ font-family:'Cinzel',serif;
+ background:linear-gradient(to bottom,#f7ef8a,#d4af37);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ letter-spacing:2px;
+}
+h1{font-size:2.2rem;}
+h2{font-size:1.6rem;margin-top:40px;}
+h3{font-size:1.2rem;}
+p{max-width:900px;line-height:1.8;opacity:.9}
+
+.card{
+ width:100%;
+ max-width:420px;
+ border:1px solid var(--gold);
+ padding:30px;
+ margin:20px 0;
+ background:rgba(255,255,255,0.03);
+ border-radius:8px;
+
+ opacity:0;
+ transform:translateY(25px);
+ transition:all .6s ease;
+}
+
+.card.show{
+ opacity:1;
+ transform:translateY(0);
+}
+
+.btn{
+ display:inline-block;
+ margin-top:12px;
+ padding:12px 28px;
+ background:var(--gold);
+ color:black;
+ text-decoration:none;
+ font-weight:600;
+ letter-spacing:2px;
+ border-radius:4px;
+}
+.footer-line{margin-top:40px;font-size:.9rem;opacity:.7;max-width:700px}
+footer{opacity:.6;margin:40px 0 20px}
+.notice{
+ margin-top:10px;
+ font-size:0.85rem;
+ opacity:0.8;
+ color:#ffcc66;
+}
+</style>
+</head>
+<body>
+
+<div id="canvas-container"><canvas id="dustCanvas"></canvas></div>
+
+<section id="intro">
+ <p style="letter-spacing:6px;opacity:.6">SVG ⚜️ PRESENTS</p>
+ <h1>SVG ⚜️ MISSION CHARITY</h1>
+</section>
+
+<section class="main" id="main">
+<h1>Why SVG ⚜️ Charity is Important?</h1>
+<p>
+In India, countless people and animals sleep hungry every night.
+SVG ⚜️ Mission Charity exists to feed the hungry and protect the helpless.
+</p>
+
+<h2>Choose a Cause</h2>
+
+<div class="card">
+<h3>Save Anika's Life</h3>
+<p>Support the fight against SMA Type-1. This initiative provides critical medical support for children fighting rare diseases.</p>
+<a class="btn" target="_blank" href="https://www.instagram.com/anikasharma_indore?igsh=MTAwYXdsZ3JveTZscA==">Contact Now</a>
+</div>
+
+<div class="card">
+<h3>Feed Fishes</h3>
+<p>Protect aquatic life and ecosystem balance. We provide nourishment to aquatic species in local water bodies.</p>
+<a class="btn" target="_blank" href="https://www.instagram.com/_shivamverma06?igsh=MWxldnh6OHMyZm0xaw==">Contact Now</a>
+</div>
+
+<div class="card">
+<h3>Feed Cows</h3>
+<p>Help abandoned cows with food and water. This service focuses on the welfare of stray animals and emergency aid.</p>
+<a class="btn" target="_blank" href="https://www.instagram.com/_shivamverma06?igsh=MWxldnh6OHMyZm0xaw==">Contact Now</a>
+</div>
+
+<div class="card">
+<h3>Feed a Homeless</h3>
+<p>Provide meals to homeless people across India. Our goal is to ensure no one goes to bed hungry through community food drives.</p>
+<a class="btn" target="_blank" href="https://www.instagram.com/shree_kishorii?igsh=d21iZGE5bG14eXI1">Contact Now</a>
+</div>
+
+<div class="notice">
+UPI donation system is permanently closed. Please contact through official Instagram handles above.
+</div>
+
+<div class="footer-line">
+✨ “Humanity grows when we choose to give.” ✨
+</div>
+
+<footer>
+SVG ⚜️ Mission Charity • Serving Humanity Without Limits
+</footer>
+</section>
+
+<script>
+const c=document.getElementById("dustCanvas"),x=c.getContext("2d");
+function r(){c.width=innerWidth;c.height=innerHeight}r();addEventListener("resize",r);
+let p=[];
+class D{
+constructor(){this.x=Math.random()*c.width;this.y=Math.random()*c.height;this.s=Math.random()*1.5;this.vx=Math.random()*0.3-.15;this.vy=Math.random()*0.3-.15}
+u(){this.x+=this.vx;this.y+=this.vy;if(this.x>c.width)this.x=0;if(this.y>c.height)this.y=0}
+d(){x.fillStyle="rgba(212,175,55,.35)";x.beginPath();x.arc(this.x,this.y,this.s,0,Math.PI*2);x.fill()}
+}
+for(let i=0;i<120;i++)p.push(new D());
+(function a(){x.clearRect(0,0,c.width,c.height);p.forEach(e=>{e.u();e.d()});requestAnimationFrame(a)})();
+
+setTimeout(()=>{
+ document.getElementById("intro").style.display="none";
+ const main = document.getElementById("main");
+ main.style.display="flex";
+
+ const cards = document.querySelectorAll(".card");
+ cards.forEach((el,i)=>{
+   setTimeout(()=>el.classList.add("show"), i*700);
+ });
+
+},2500);
+</script>
+
+<section style="padding:20px;color:white; border-top: 1px solid rgba(212,175,55,0.3);">
+<h2>हमारी सेवाएँ</h2>
+<p><b>विकल्प 1:</b> यह सेवा समाज के ज़रूरतमंद लोगों तक सीधी मदद पहुँचाने के लिए बनाई गई है।</p>
+<p><b>विकल्प 2:</b> गरीब बच्चों और परिवारों को निरंतर सहयोग दिया जाता है।</p>
+<p><b>विकल्प 3:</b> आपातकालीन परिस्थितियों में तुरंत सहायता।</p>
+<p><b>विकल्प 4:</b> समाज में जागरूकता फैलाने का प्रयास।</p>
+<p style="text-align:center;margin-top:20px; opacity:0.5; font-size:0.8rem;">
+SVG'S ⚜️ all rights reserved by SHIVAM VERMA
+</p>
+</section>
+
+</body>
+</html>
